@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>GG Sister's Entertainment | Nungba Creative Studio & Tech Hub</title>
   <meta name="description" content="Official web app for GG Sister's Entertainment in Nungba, Noney District, Manipur. Video editing, 3D motion graphics, photography, computer works, quick printing, and PVC ID cards." />
-  <meta name="theme-color" content="#0f172a" />
-
-  <!-- Embedded PWA Manifest -->
-  <link rel="manifest" id="pwa-manifest" href='data:application/manifest+json;charset=utf-8,{"name":"GG Sister\u0027s Entertainment","short_name":"GG Studio","description":"Creative Media, Quick Printing & Computer Works in Nungba, Manipur","start_url":".","display":"standalone","background_color":"#0b0f19","theme_color":"#6366f1","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%25%27 y1=%270%25%27 x2=%27100%25%27 y2=%27100%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%236366f1%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%23a855f7%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27192%27 height=%27192%27 rx=%2742%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2796%27 y=%27122%27 font-family=%27Arial,sans-serif%27 font-size=%2782%27 font-weight=%27bold%27 fill=%27white%27 text-anchor=%27middle%27%3EGG%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}' />
-
+ <link rel="manifest" href="./manifest.json"> 
+ <meta name="theme-color" content="#6d28d9">
+ 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -299,6 +297,14 @@
     }
     installBtn.addEventListener('click', triggerInstall);
     mobileInstallBtn.addEventListener('click', triggerInstall);
-  </script>
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" });
+    });
+  }
+</script>
 </body>
 </html>
+

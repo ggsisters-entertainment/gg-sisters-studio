@@ -297,12 +297,13 @@
     }
     installBtn.addEventListener('click', triggerInstall);
     mobileInstallBtn.addEventListener('click', triggerInstall);
-</script>
+<script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js", { scope: "./" });
     });
   }
+</script>
 <section id="youtube" style="padding: 2rem 1.25rem 2.75rem; max-width: 900px; margin: 0 auto; text-align: center;">
   <p style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #a78bfa; margin-bottom: 0.4rem;">Official Channel</p>
   <h2 style="color: #f8fafc; margin: 0 0 0.6rem; font-size: 1.5rem;">Watch on YouTube</h2>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GG Sister's Entertainment | Nungba Creative Studio & Tech Hub</title>
+  <meta name="description" content="Official web app for GG Sister's Entertainment in Nungba, Noney District, Manipur. Video editing, 3D motion graphics, photography, computer works, quick printing, and PVC ID cards." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Embedded PWA Manifest -->
+  <link rel="manifest" id="pwa-manifest" href='data:application/manifest+json;charset=utf-8,{"name":"GG Sister\u0027s Entertainment","short_name":"GG Studio","description":"Creative Media, Quick Printing & Computer Works in Nungba, Manipur","start_url":".","display":"standalone","background_color":"#0b0f19","theme_color":"#6366f1","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%25%27 y1=%270%25%27 x2=%27100%25%27 y2=%27100%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%236366f1%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%23a855f7%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27192%27 height=%27192%27 rx=%2742%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2796%27 y=%27122%27 font-family=%27Arial,sans-serif%27 font-size=%2782%27 font-weight=%27bold%27 fill=%27white%27 text-anchor=%27middle%27%3EGG%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}' />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5' },
+            accent: { 400: '#c084fc', 500: '#a855f7' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .service-card.hidden-card { display: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center font-extrabold text-white text-lg shadow-lg shadow-indigo-500/25">
+          GG
+        </div>
+        <div>
+          <div class="font-bold text-base leading-tight text-white">GG Sister's Entertainment</div>
+          <div class="text-[11px] tracking-widest text-indigo-300 uppercase">Nungba • Creative Studio</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <button id="installBtn" class="hidden sm:inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
+          ⬇ Install App
+        </button>
+        <button id="menuToggle" class="p-2 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200 hover:bg-slate-700" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <nav id="mobileMenu" class="hidden px-4 pb-4 pt-1 border-t border-slate-800/60 flex flex-col gap-2 text-sm">
+      <a href="#services" class="py-1.5 text-slate-200 hover:text-indigo-400">Services</a>
+      <a href="#portfolio" class="py-1.5 text-slate-200 hover:text-indigo-400">Portfolio</a>
+      <a href="#book" class="py-1.5 text-slate-200 hover:text-indigo-400">Book a Service</a>
+      <button id="mobileInstallBtn" class="mt-1 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 rounded-lg text-center">
+        ⬇ Install App
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main class="flex-1">
+    <section class="max-w-4xl mx-auto px-4 pt-14 pb-12 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs text-slate-200 mb-6 border border-indigo-500/30">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Nungba, Noney District, Manipur • Open for Bookings
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white mb-5">
+        Creative Media,<br />
+        <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">3D Motion &amp;</span><br />
+        Computer Works
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+        Your all-in-one creative studio and tech hub in Nungba. From cinematic <strong class="text-white">Video Editing, 3D Motion Graphics &amp; Photography</strong> to professional <strong class="text-white">Software Installation, PC Troubleshooting, Quick Printing &amp; PVC Card Printing</strong>.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="#book" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold shadow-lg shadow-indigo-500/25 transition">
+          Book via WhatsApp
+        </a>
+        <a href="#services" class="px-6 py-3 rounded-xl glass hover:bg-slate-800 text-slate-100 font-semibold transition">
+          Explore Services
+        </a>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="max-w-5xl mx-auto px-4 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Our Services</h2>
+          <p class="text-sm text-slate-400">Tap a category to filter studio, tech, and printing services.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="filterBar">
+          <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">All</button>
+          <button data-filter="media" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Media &amp; 3D</button>
+          <button data-filter="tech" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Computer Works</button>
+          <button data-filter="print" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Quick Printing</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="servicesGrid">
+        <div class="service-card glass rounded-2xl p-5" data-cat="media">
+          <div class="text-2xl mb-2">🎬</div>
+          <h3 class="font-bold text-white mb-1">Video Editing &amp; Music Videos</h3>
+          <p class="text-sm text-slate-300">1080p H.264 editing, color grading, and storytelling for music videos, events, and promos.</p>
+        </div>
+        <div class="service-card glass rounded-2xl p-5" data-cat="media">
+          <div class="text-2xl mb-2">✨</div>
+          <h3 class="font-bold text-white mb-1">3D Motion Graphics &amp; VFX</h3>
+          <p class="text-sm text-slate-300">3D title animations, logo reveals, optical flares, and particle intros for creators and brands.</p>
+        </div>
+        <div class="service-card glass rounded-2xl p-5" data-cat="media">
+          <div class="text-2xl mb-2">📷</div>
+          <h3 class="font-bold text-white mb-1">Photography &amp; Posters</h3>
+          <p class="text-sm text-slate-300">Studio portraits, event shoots, landscape photography, and promotional song poster designs.</p>
+        </div>
+        <div class="service-card glass rounded-2xl p-5" data-cat="tech">
+          <div class="text-2xl mb-2">💻</div>
+          <h3 class="font-bold text-white mb-1">OS &amp; Software Installation</h3>
+          <p class="text-sm text-slate-300">Windows 10/11 Pro, MS Office 2021, antivirus suites, Adobe Creative Cloud, and CorelDRAW setup.</p>
+        </div>
+        <div class="service-card glass rounded-2xl p-5" data-cat="tech">
+          <div class="text-2xl mb-2">🛠️</div>
+          <h3 class="font-bold text-white mb-1">PC Diagnostics &amp; Support</h3>
+          <p class="text-sm text-slate-300">On-site and remote troubleshooting, hardware diagnostics, and system optimization.</p>
+        </div>
+        <div class="service-card glass rounded-2xl p-5" data-cat="print">
+          <div class="text-2xl mb-2">🖨️</div>
+          <h3 class="font-bold text-white mb-1">Quick Printing &amp; PVC Cards</h3>
+          <p class="text-sm text-slate-300">Fast document printing, posters, event materials, and durable PVC ID card printing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="max-w-5xl mx-auto px-4 py-10">
+      <h2 class="text-2xl font-bold text-white mb-2">Studio Highlights</h2>
+      <p class="text-sm text-slate-400 mb-6">Tap any highlight to view project details.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button onclick="openModal('Tat Kan The — Promotional Poster & Visuals', 'Designed promotional poster artwork and visual identity for the song &quot;Tat Kan The&quot; featuring singer Royal Rose Kamei and cinematographer Mesheal Kamei under GG Sister&apos;s Entertainment.')" class="text-left glass rounded-2xl p-5 hover:border-indigo-500/60 transition">
+          <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Poster &amp; Music Media</span>
+          <h3 class="text-lg font-bold text-white mt-1">"Tat Kan The" — Promotional Artwork</h3>
+          <p class="text-sm text-slate-300 mt-1">Featuring Royal Rose Kamei &amp; Mesheal Kamei.</p>
+        </button>
+        <button onclick="openModal('GG Sister&apos;s Entertainment — 3D Intro', 'Custom 3D title animation intro crafted in Adobe After Effects with Trapcode Particular and Optical Flares for studio branding and YouTube releases.')" class="text-left glass rounded-2xl p-5 hover:border-indigo-500/60 transition">
+          <span class="text-xs font-semibold text-purple-400 uppercase tracking-wider">3D Motion Graphics</span>
+          <h3 class="text-lg font-bold text-white mt-1">GG Sister's 3D Title Animation</h3>
+          <p class="text-sm text-slate-300 mt-1">Particle VFX and optical flare logo reveal.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="book" class="max-w-3xl mx-auto px-4 py-10">
+      <div class="glass rounded-3xl p-6 sm:p-8 border border-indigo-500/20">
+        <h2 class="text-2xl font-bold text-white mb-1">Book a Service</h2>
+        <p class="text-sm text-slate-400 mb-6">Fill in your request and send it straight to our studio WhatsApp.</p>
+        <form id="bookingForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Your Name</label>
+              <input id="clientName" type="text" required placeholder="e.g. John Doe" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Phone Number</label>
+              <input id="clientPhone" type="tel" required placeholder="e.g. +91 98628..." class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Service Needed</label>
+            <select id="clientService" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option value="Quick Printing / PVC ID Card">Quick Printing / PVC ID Card</option>
+              <option value="Video Editing / Music Video">Video Editing / Music Video</option>
+              <option value="3D Motion Graphics / Logo Intro">3D Motion Graphics / Logo Intro</option>
+              <option value="Photography / Poster Design">Photography / Poster Design</option>
+              <option value="OS / Software Installation">OS / Software Installation</option>
+              <option value="PC Troubleshooting / Support">PC Troubleshooting / Support</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Project Details</label>
+            <textarea id="clientNotes" rows="3" placeholder="Tell us about your project, quantity, or preferred date..." class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold shadow-lg transition">
+            Send Booking via WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 px-4 text-center text-xs text-slate-400">
+    <p class="font-semibold text-slate-200 mb-1">GG Sister's Entertainment</p>
+    <p>Nungba (Luangba), Noney District, Manipur — 795147</p>
+    <p class="mt-2">
+      📞 <a href="tel:+919862809357" class="text-indigo-400 hover:underline">+91 9862809357</a> •
+      ✉️ <a href="mailto:ramphaanluang@gmail.com" class="text-indigo-400 hover:underline">ramphaanluang@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- Portfolio / Install Modal -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+    <div class="glass max-w-md w-full rounded-2xl p-6 border border-slate-700 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      <h3 id="modalTitle" class="text-lg font-bold text-white mb-2"></h3>
+      <p id="modalBody" class="text-sm text-slate-300 leading-relaxed"></p>
+      <button onclick="closeModal()" class="mt-5 w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Service Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        btn.classList.add('bg-indigo-600', 'text-white');
+        btn.classList.remove('bg-slate-800', 'text-slate-300');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.service-card').forEach(card => {
+          card.classList.toggle('hidden-card', filter !== 'all' && card.dataset.cat !== filter);
+        });
+      });
+    });
+
+    // Modal
+    function openModal(title, body) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalBody').innerText = body;
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('infoModal').classList.add('hidden');
+    }
+
+    // WhatsApp Booking
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const service = document.getElementById('clientService').value;
+      const notes = document.getElementById('clientNotes').value.trim() || 'N/A';
+      const msg =
+        `*GG Sister's Entertainment — New Booking*\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Service: ${service}\n` +
+        `Details: ${notes}`;
+      window.open(`https://wa.me/919862809357?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+    const mobileInstallBtn = document.getElementById('mobileInstallBtn');
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.remove('hidden');
+    });
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        openModal('Install GG Studio App', 'Tap your browser menu (⋮) in Chrome or Edge and choose "Install app" or "Add to Home screen" to install GG Sister\'s Entertainment on your device.');
+      }
+    }
+    installBtn.addEventListener('click', triggerInstall);
+    mobileInstallBtn.addEventListener('click', triggerInstall);
+  </script>
+</body>
+</html>

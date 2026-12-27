@@ -1,4 +1,4 @@
-const CACHE_NAME = "gg-sisters-studio-v7";
+const CACHE_NAME = "gg-sisters-studio-v3";
 
 const ASSETS = [
   "./",

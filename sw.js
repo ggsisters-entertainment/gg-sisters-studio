@@ -1,5 +1,4 @@
 const CACHE_NAME = "gg-sisters-studio-v8";
-
 const ASSETS = [
   "./",
   "./index.html",

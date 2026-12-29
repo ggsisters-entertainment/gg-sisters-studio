@@ -99,7 +99,8 @@
     </nav>
   </header>
 <div class="top-hero-banner">
-  <img src="banner.jpg" alt="GG Sister's Entertainment - Creative Media & Computer Works in Nungba">
+<img id="heroBannerImg" src="banner.jpg" alt="GG Sister's Entertainment - Creative Media & Computer Works in Nungba">
+<div class="banner-caption">GG Sister's Entertainment • Nungba</div>
 </div>
   <!-- Hero -->
   <main class="flex-1">
@@ -339,5 +340,73 @@
   <p style="color: #cbd5e1; margin-bottom: 1.5rem; line-height: 1.6;">Browse our photoshoots, video editing, printing, PVC ID cards, and PC services directly on WhatsApp Business.</p>
   <a href="https://wa.me/c/919862809357" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #25D366; color: #ffffff; font-weight: 600; text-decoration: none; padding: 0.75rem 1.35rem; border-radius: 0.5rem;">View WhatsApp Catalog</a>
 </section>
+<script>
+  (function () {
+    const imgEl = document.getElementById("heroBannerImg");
+    const captionEl = document.querySelector(".banner-caption");
+    if (!imgEl) return;
+
+    const slides = [
+      {
+        src: "banner.jpg",
+        alt: "GG Sister's Entertainment - Creative Media & Computer Works in Nungba",
+        caption: "GG Sister's Entertainment • Nungba"
+      },
+      {
+        src: "banner-2.jpg",
+        alt: "GG Sister's Entertainment - Video Editing, Photography & Printing",
+        caption: "Video Editing • Photography • Computer Works"
+      }
+    ];
+
+    let index = 0;
+    let timer = null;
+
+    function showSlide(nextIndex) {
+      index = (nextIndex + slides.length) % slides.length;
+      imgEl.style.opacity = "0";
+      setTimeout(() => {
+        imgEl.src = slides[index].src;
+        imgEl.alt = slides[index].alt;
+        if (captionEl && slides[index].caption) {
+          captionEl.textContent = slides[index].caption;
+        }
+        imgEl.style.opacity = "1";
+      }, 180);
+    }
+
+    function startRotation() {
+      stopRotation();
+      timer = setInterval(() => showSlide(index + 1), 4500);
+    }
+
+    function stopRotation() {
+      if (timer) clearInterval(timer);
+    }
+
+    imgEl.style.transition = "opacity 0.25s ease";
+    startRotation();
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopRotation();
+      else startRotation();
+    });
+  })();
+</script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "GG Sister's Entertainment",
+    "url": "https://ggsistersentertainment.online",
+    "sameAs": "https://youtube.com/@ggsistersentertainment",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nungba",
+      "addressRegion": "Manipur",
+      "addressCountry": "IN"
+    }
+  }
+</script>
 </body>
 </html>

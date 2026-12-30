@@ -310,6 +310,7 @@
 <script>
   let deferredPrompt = null;
   const mobileInstallBtn = document.getElementById('mobileInstallBtn');
+  const APK_URL = 'https://github.com/ggsisters-entertainment/gg-sisters-studio/releases/latest/download/gg-sisters-studio.apk';
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -325,8 +326,19 @@
         return;
       }
 
-      // Fallback when inside an in-app browser or already installed
-      alert('To install GG Sister\'s Entertainment on Android, open this page in Chrome, tap ⋮ (menu), and select "Add to Home screen" or "Install app".');
+      if (APK_URL && !APK_URL.includes('YOUR_APK_URL')) {
+        window.open(APK_URL, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (typeof openModal === 'function') {
+        openModal(
+          'Install GG Sister\'s Entertainment',
+          'Open this page in Chrome, tap ⋮ (menu), and choose "Install app" or "Add to Home screen".'
+        );
+      } else {
+        alert('To install GG Sister\'s Entertainment on Android, open this page in Chrome, tap ⋮ (menu), and select "Add to Home screen" or "Install app".');
+      }
     });
   }
 </script>

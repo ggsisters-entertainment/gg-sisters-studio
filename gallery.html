@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | GG Sister's Entertainment</title>
+  <meta name="description" content="Photography, posters, 3D titles, and creative portfolio by GG Sister's Entertainment, Nungba, Manipur." />
+
+  <!-- AdSense Verification Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1182013175692140"
+     crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --accent: #f59e0b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(11, 15, 25, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+    }
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      color: #111827;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .item:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .item img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      background: #1f2937;
+    }
+    .caption {
+      padding: 0.85rem 1rem;
+    }
+    .caption span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .caption h3 {
+      font-size: 1rem;
+      margin-top: 0.2rem;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 78vh;
+      border-radius: 8px;
+    }
+    .lightbox p {
+      margin-top: 0.75rem;
+      color: var(--text);
+      text-align: center;
+    }
+    .close-btn {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">GG Sister's Entertainment</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="index.html#contact">Book Online</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Studio Portfolio &amp; Gallery</h1>
+      <p>Landscape &amp; night-sky photography, custom posters, flex banners, and 3D title graphics crafted at GG Sister's Entertainment, Nungba.</p>
+    </section>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="photography">Photography</button>
+      <button class="filter-btn" data-filter="posters">Posters &amp; Banners</button>
+      <button class="filter-btn" data-filter="motion">3D &amp; Motion</button>
+    </div>
+
+    <div class="grid" id="galleryGrid">
+      <div class="item" data-category="photography" onclick="openLightbox(this)">
+        <img src="banner.jpg" alt="Studio Showcase 1" loading="lazy" />
+        <div class="caption">
+          <span>Photography</span>
+          <h3>Studio Showcase 1</h3>
+        </div>
+      </div>
+
+      <div class="item" data-category="photography" onclick="openLightbox(this)">
+        <img src="banner-2.jpg" alt="Studio Showcase 2" loading="lazy" />
+        <div class="caption">
+          <span>Photography</span>
+          <h3>Studio Showcase 2</h3>
+        </div>
+      </div>
+
+      <div class="item" data-category="posters" onclick="openLightbox(this)">
+        <img src="banner-3.jpg" alt="Posters &amp; Banners Showcase" loading="lazy" />
+        <div class="caption">
+          <span>Posters &amp; Banners</span>
+          <h3>Creative Poster Design</h3>
+        </div>
+      </div>
+
+      <div class="item" data-category="motion" onclick="openLightbox(this)">
+        <img src="banner-4.jpg" alt="3D &amp; Motion Graphics Showcase" loading="lazy" />
+        <div class="caption">
+          <span>3D &amp; Motion</span>
+          <h3>3D Title &amp; VFX Work</h3>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="close-btn" onclick="closeLightbox(event)">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <footer>
+    Processed at GG Sister's Entertainment &bull; Nungba, Manipur 795147
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.item');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        items.forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      const title = card.querySelector('h3').textContent;
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxCaption').textContent = title;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('close-btn')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+  </script>
+
+</body>
+</html>9987321*/*/

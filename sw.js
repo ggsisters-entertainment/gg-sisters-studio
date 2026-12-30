@@ -1,4 +1,4 @@
-const CACHE_NAME = "gg-sisters-v2";
+const CACHE_NAME = "gg-sisters-v3";
 const CORE_ASSETS = [
   "/",
   "/manifest.json",

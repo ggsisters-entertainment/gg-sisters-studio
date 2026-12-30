@@ -1,7 +1,7 @@
 {
   "id": "/gg-sisters-studio/",
   "name": "GG Sister's Entertainment",
-  "short_name": "GG Studio",
+  "short_name": "GG Sister's Entertainment",
   "description": "Creative media, 3D motion graphics, computer works, and quick printing in Nungba, Manipur.",
   "start_url": "./",
   "scope": "./",
@@ -11,15 +11,15 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./icon-192.png",
+   "src": "./GG Sister's Entertainment.jpeg", 
       "sizes": "192x192",
-      "type": "image/png",
+  "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+ "src": "./GG Sister's Entertainment.jpeg",
       "sizes": "512x512",
-      "type": "image/png",
+    "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]

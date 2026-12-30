@@ -307,6 +307,29 @@
     });
   }
 </script>
+<script>
+  let deferredPrompt = null;
+  const mobileInstallBtn = document.getElementById('mobileInstallBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  if (mobileInstallBtn) {
+    mobileInstallBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        return;
+      }
+
+      // Fallback when inside an in-app browser or already installed
+      alert('To install GG Sister\'s Entertainment on Android, open this page in Chrome, tap ⋮ (menu), and select "Add to Home screen" or "Install app".');
+    });
+  }
+</script>
 
     // Service Filter
     document.querySelectorAll('.filter-btn').forEach(btn => {

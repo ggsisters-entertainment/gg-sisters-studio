@@ -27,6 +27,21 @@
     }
   </script>
   <style>
+    /* Hide hamburger menu on Windows / desktop view */
+@media (min-width: 1024px) {
+  .hamburger,
+  .hamburger-btn,
+  .menu-btn,
+  .menu-toggle,
+  .nav-toggle,
+  #menu-btn,
+  #hamburger,
+  [aria-label="Open menu"],
+  [aria-label="Toggle navigation"] {
+    display: none !important;
+  }
+}
+
     body {
       background-color: #0b0f19;
       background-image:

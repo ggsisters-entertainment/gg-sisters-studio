@@ -369,27 +369,40 @@
       document.getElementById('infoModal').classList.add('hidden');
     }
 
-    // WhatsApp Booking
-    document.getElementById('bookingForm').addEventListener('submit', e => {
+      // WhatsApp Booking
+  const bookingForm = document.getElementById('bookingForm');
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('clientName').value.trim();
-      const phone = document.getElementById('clientPhone').value.trim();
-      const service = document.getElementById('clientService').value;
-      const notes = document.getElementById('clientNotes').value.trim() || 'N/A';
+
+      const name = document.getElementById('clientName')?.value.trim() || '';
+      const phone = document.getElementById('clientPhone')?.value.trim() || '';
+      const service = document.getElementById('clientService')?.value || '';
+      const notes = document.getElementById('clientNotes')?.value.trim() || 'N/A';
+
       const msg =
-        `*GG Sister's Entertainment — New Booking*\n` +
+        `*GG Sister's Entertainment - New Booking*\n` +
         `Name: ${name}\n` +
         `Phone: ${phone}\n` +
         `Service: ${service}\n` +
         `Details: ${notes}`;
-      window.open(`https://wa.me/919862809357?text=${encodeURIComponent(msg)}`, '_blank');
+
+      const url = `https://wa.me/919862809357?text=${encodeURIComponent(msg)}`;
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        window.location.href = url;
+      }
     });
+  }
+</script>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js", { scope: "./" });
     });
   }
+</script>
+
 </script>
 <section id="youtube" style="padding: 2rem 1.25rem 2.75rem; max-width: 900px; margin: 0 auto; text-align: center;">
   <p style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #a78bfa; margin-bottom: 0.4rem;">Official Channel</p>

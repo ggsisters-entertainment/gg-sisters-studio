@@ -134,6 +134,9 @@
   </header>
 <div class="top-hero-banner">
 <img id="heroBannerImg" src="banner.jpg" alt="GG Sister's Entertainment - Creative Media & Computer Works in Nungba">
+    <video id="heroBannerVideo" muted playsinline preload="metadata" style="display:none; width:100%; max-height:420px; object-fit:cover;">
+    <source src="GG Sisters Entertainment - PC Installation Reel_20270101_182647_0000.mp4" type="video/mp4">
+    </video>
   
 </div>
   <!-- Hero -->
@@ -389,7 +392,7 @@
       });
     });
 
-    // Modal
+  <script>
     function openModal(title, body) {
       document.getElementById('modalTitle').innerText = title;
       document.getElementById('modalBody').innerText = body;
@@ -432,8 +435,6 @@
     });
   }
 </script>
-
-</script>
 <section id="youtube" style="padding: 2rem 1.25rem 2.75rem; max-width: 900px; margin: 0 auto; text-align: center;">
   <p style="font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #a78bfa; margin-bottom: 0.4rem;">Official Channel</p>
   <h2 style="color: #f8fafc; margin: 0 0 0.6rem; font-size: 1.5rem;">Watch on YouTube</h2>
@@ -449,56 +450,65 @@
 <script>
   (function () {
     const imgEl = document.getElementById("heroBannerImg");
-    const captionEl = document.querySelector(".banner-caption");
-    if (!imgEl) return;
+    const vidEl = document.getElementById("heroBannerVideo");
+    if (!imgEl || !vidEl) return;
 
-    const slides = [
+    const images = [
       {
         src: "banner.jpg",
-        alt: "GG Sister's Entertainment - Creative Media & Computer Works in Nungba",
-        caption: ""
+        alt: "GG Sister's Entertainment - Creative Media & Computer Works in Nungba"
       },
       {
         src: "banner-2.jpg",
-        alt: "GG Sister's Entertainment - Video Editing, Photography & Printing",
-        caption: ""
+        alt: "GG Sister's Entertainment - Video Editing, Photography & Printing"
       }
     ];
 
-    let index = 0;
+    let imgIndex = 0;
     let timer = null;
 
-    function showSlide(nextIndex) {
-      index = (nextIndex + slides.length) % slides.length;
-      imgEl.style.opacity = "0";
-      setTimeout(() => {
-        imgEl.src = slides[index].src;
-        imgEl.alt = slides[index].alt;
-        if (captionEl && slides[index].caption) {
-          captionEl.textContent = slides[index].caption;
-        }
-        imgEl.style.opacity = "1";
-      }, 180);
+    function showImage() {
+      clearTimeout(timer);
+      vidEl.pause();
+      vidEl.style.display = "none";
+
+      imgEl.src = images[imgIndex].src;
+      imgEl.alt = images[imgIndex].alt;
+      imgEl.style.display = "block";
+      imgEl.style.opacity = "1";
+
+      imgIndex = (imgIndex + 1) % images.length;
+      timer = setTimeout(showVideo, 5000);
     }
 
-    function startRotation() {
-      stopRotation();
-      timer = setInterval(() => showSlide(index + 1), 4500);
+    function showVideo() {
+      clearTimeout(timer);
+      imgEl.style.display = "none";
+
+      vidEl.style.display = "block";
+      vidEl.currentTime = 0;
+      vidEl.play().catch(() => {
+        showImage();
+      });
+
+      timer = setTimeout(showImage, 20000);
     }
 
-    function stopRotation() {
-      if (timer) clearInterval(timer);
-    }
-
-    imgEl.style.transition = "opacity 0.25s ease";
-    startRotation();
+    vidEl.addEventListener("ended", showImage);
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopRotation();
-      else startRotation();
+      if (document.hidden) {
+        clearTimeout(timer);
+        vidEl.pause();
+      } else {
+        showImage();
+      }
     });
+
+    showImage();
   })();
 </script>
+s
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
